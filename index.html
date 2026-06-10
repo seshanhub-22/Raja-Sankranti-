@@ -1,0 +1,361 @@
+ 
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ଶୁଭ ରଜ ସଂକ୍ରାନ୍ତି ୨୦୨୬</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    text-align:center;
+    background:linear-gradient(
+    135deg,
+    #0f9d58,
+    #66bb6a,
+    #ffeb3b,
+    #43a047);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+    padding:20px;
+    overflow-x:hidden;
+    position:relative;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.drop{
+    position:fixed;
+    top:-20px;
+    border-radius:50%;
+    opacity:0.6;
+    animation:fall linear infinite;
+    z-index:0;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    margin-top:20px;
+    position:relative;
+    z-index:2;
+}
+
+.video-box{
+    width:100%;
+    max-width:320px;
+    margin:auto;
+    margin-bottom:20px;
+}
+
+.video-box video{
+    width:100%;
+    border-radius:15px;
+    display:block;
+}
+
+.greeting{
+    font-size:18px;
+    font-weight:bold;
+    color:blue;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    font-size:15px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border-radius:30px;
+    border:2px solid blue;
+    background:transparent;
+    color:blue;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    margin-bottom:10px;
+}
+
+button:hover{
+    background:white;
+    color:#0f9d58;
+    transform:scale(1.05);
+}
+
+.whatsapp{
+    background:#25D300;
+    border:none;
+    color:white;
+}
+
+.whatsapp:hover{
+    background:#1ebe5d;
+    color:red;
+}
+
+#customMessage{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+    min-height:60px;
+    line-height:1.6;
+    color:blue;
+}
+
+#audioText{
+    margin-top:10px;
+    font-size:18px;
+    text-decoration:underline;
+    cursor:pointer;
+    color:blue;
+}
+
+footer{
+    margin-top:25px;
+    font-size:12px;
+    position:relative;
+    z-index:2;
+    color:blue;
+}
+
+.ad-button{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 18px;
+    background:white;
+    color:#0f9d58;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+    border:none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.ad-button:hover{
+    background:#ffeb3b;
+    transform: scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="video-box">
+<video autoplay muted loop playsinline>
+<source src="video.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="greeting">
+🌾 ଶୁଭ ରଜ ସଂକ୍ରାନ୍ତି 🌾<br>
+ମା' ଧରିତ୍ରୀଙ୍କ ଅସୀମ କୃପାରେ ଆପଣଙ୍କ ଜୀବନ ସୁଖ, ଶାନ୍ତି ଓ ସମୃଦ୍ଧିରେ ପରିପୂର୍ଣ୍ଣ ହେଉ।
+</div>
+
+<input
+type="text"
+id="nameInput"
+placeholder="ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ">
+
+<button onclick="generateWish()">
+🎉 ଶୁଭେଚ୍ଛା ସୃଷ୍ଟି କରନ୍ତୁ
+</button>
+
+<div id="customMessage"></div>
+
+<button
+class="whatsapp"
+onclick="shareWhatsApp()">
+📲 WhatsApp ରେ ସେୟାର କରନ୍ତୁ
+</button>
+
+<div
+id="audioText"
+onclick="toggleAudio()">
+🔊 ସଙ୍ଗୀତ ଚାଲୁ କରନ୍ତୁ
+</div>
+
+</div>
+
+<footer>
+🌾 ଶୁଭ ରଜ ସଂକ୍ରାନ୍ତି 🌾<br>
+Made by Mukti Kant
+<br>
+
+<button onclick="openOfferAd()" class="ad-button">
+🎁 ବିଶେଷ ରଜ ଅଫର ଦେଖନ୍ତୁ
+</button>
+
+<div style="margin:20px auto;text-align:center;">
+<script>
+  atOptions = {
+    'key' : 'b9e5247e7c16ef1e4572704aaddfe686',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/b9e5247e7c16ef1e4572704aaddfe686/invoke.js"></script>
+</div>
+
+<div style="margin:15px auto;text-align:center;">
+<script>
+  atOptions = {
+    'key' : '7254a5260e821e7ca8b19fcbbbc1ea40',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/7254a5260e821e7ca8b19fcbbbc1ea40/invoke.js"></script>
+</div>
+</footer>
+
+<audio
+id="bgMusic"
+src="song.mp3"
+loop>
+</audio>
+
+<script>
+
+const music=document.getElementById("bgMusic");
+const audioText=document.getElementById("audioText");
+
+music.volume=0.5;
+let musicStarted=false;
+
+function startMusic(){
+if(!musicStarted){
+music.play().then(()=>{
+musicStarted=true;
+audioText.innerHTML="🔇 ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ";
+}).catch(()=>{});
+}
+}
+
+document.body.addEventListener("click",startMusic);
+
+function toggleAudio(){
+if(music.paused){
+music.play();
+audioText.innerHTML="🔇 ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ";
+}else{
+music.pause();
+audioText.innerHTML="🔊 ସଙ୍ଗୀତ ଚାଲୁ କରନ୍ତୁ";
+}
+}
+
+function generateWish(){
+startMusic();
+const name=document.getElementById("nameInput").value.trim();
+const messageDiv=document.getElementById("customMessage");
+
+if(name===""){
+messageDiv.innerHTML="ଦୟାକରି ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ!";
+return;
+}
+
+messageDiv.innerHTML=
+`🌾 ${name} ତରଫରୁ ରଜ ସଂକ୍ରାନ୍ତିର ଆପଣଙ୍କୁ ହାର୍ଦ୍ଦିକ ଶୁଭେଚ୍ଛା ଓ ଅଭିନନ୍ଦନ। ମା' ଧରିତ୍ରୀ ଆପଣଙ୍କ ଜୀବନରେ ସୁଖ, ଶାନ୍ତି, ସମୃଦ୍ଧି ଓ ଖୁସି ଭରିଦିଅନ୍ତୁ। 🌾`;
+}
+
+function shareWhatsApp(){
+const name=document.getElementById("nameInput").value.trim();
+
+if(name===""){
+alert("ଦୟାକରି ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ!");
+return;
+}
+
+const msg=
+`🌾 ${name} ଙ୍କ ପକ୍ଷରୁ ଆପଣଙ୍କୁ ରଜ ସଂକ୍ରାନ୍ତିର ହାର୍ଦ୍ଦିକ ଶୁଭେଚ୍ଛା। 🌾
+
+ମା' ଧରିତ୍ରୀ ଆପଣଙ୍କ ଜୀବନକୁ ସୁଖ, ଶାନ୍ତି ଓ ସମୃଦ୍ଧିରେ ପରିପୂର୍ଣ୍ଣ କରନ୍ତୁ।
+
+${window.location.href}`;
+
+window.open(
+"https://wa.me/?text="+encodeURIComponent(msg),
+"_blank"
+);
+}
+
+// Function to open the direct ad network link on button click
+function openOfferAd() {
+    window.open("https://www.effectivecpmnetwork.com/tmkmv7cxkp?key=e60d9c59ba61944da8c7156d27de624d", "_blank");
+}
+
+const colors=[
+"#0f9d58",
+"#66bb6a",
+"#43a047",
+"#ffeb3d",
+"#8bc34a",
+"#4caf50"
+];
+
+function createDrop(){
+const drop=document.createElement("div");
+drop.classList.add("drop");
+drop.style.left=Math.random()*window.innerWidth+"px";
+drop.style.background=colors[Math.floor(Math.random()*colors.length)];
+drop.style.animationDuration=(2+Math.random()*3)+"s";
+const size=(8+Math.random()*10)+"px";
+drop.style.width=size;
+drop.style.height=size;
+document.body.appendChild(drop);
+
+setTimeout(()=>{
+drop.remove();
+},5000);
+}
+
+setInterval(createDrop,200);
+
+</script>
+
+</body>
+</html>
