@@ -1,9 +1,8 @@
- 
 <!DOCTYPE html>
 <html lang="or">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ଶୁଭ ରଜ ସଂକ୍ରାନ୍ତି ୨୦୨୬</title>
 
 <style>
@@ -11,7 +10,13 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+    font-family:'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent; /* मोबाइल टच हाईलाइट हटाने के लिए */
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden; /* स्क्रीन से बाहर कंटेंट जाने पर स्क्रॉल न आए */
 }
 
 body{
@@ -29,8 +34,7 @@ body{
     #43a047);
     background-size:400% 400%;
     animation:gradientBG 10s ease infinite;
-    padding:20px;
-    overflow-x:hidden;
+    padding:15px;
     position:relative;
 }
 
@@ -46,89 +50,98 @@ body{
     border-radius:50%;
     opacity:0.6;
     animation:fall linear infinite;
-    z-index:0;
+    z-index:1;
+    pointer-events: none; /* क्लिक करने में बाधा न बने */
 }
 
 @keyframes fall{
     to{
-        transform:translateY(110vh);
+        transform:translateY(105vh);
     }
 }
 
 .container{
     width:100%;
-    max-width:420px;
+    max-width:420px; /* मोबाइल के लिए बेस्ट विड्थ */
+    -webkit-backdrop-filter: blur(15px); /* Safari / iPhone सपोर्ट के लिए */
     backdrop-filter:blur(15px);
-    background:rgba(255,255,255,0.1);
+    background:rgba(255,255,255,0.15);
     border-radius:20px;
     padding:20px;
-    box-shadow:0 0 25px rgba(0,0,0,0.3);
-    margin-top:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    margin-top:10px;
     position:relative;
     z-index:2;
+    border: 1px solid rgba(255,255,255,0.2);
 }
 
 .video-box{
     width:100%;
-    max-width:320px;
-    margin:auto;
-    margin-bottom:20px;
+    max-width:100%;
+    margin:0 auto 20px auto;
+    overflow: hidden;
+    border-radius:15px;
 }
 
 .video-box video{
     width:100%;
-    border-radius:15px;
+    height: auto;
     display:block;
+    object-fit: cover;
 }
 
 .greeting{
     font-size:18px;
     font-weight:bold;
-    color:blue;
+    color:#000080; /* गहरा ब्लू जो हरे बैकग्राउंड पर साफ़ दिखे */
     margin-bottom:20px;
     line-height:1.6;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
 }
 
 input{
     width:100%;
-    padding:12px;
-    border:none;
+    padding:14px;
+    border:1px solid rgba(255,255,255,0.5);
     border-radius:30px;
     outline:none;
-    font-size:15px;
+    font-size:16px; /* 16px से कम होने पर iPhone ऑटो-ज़ूम करने लगता है, इसलिए 16px रखा है */
     text-align:center;
     margin-bottom:15px;
+    background: rgba(255,255,255,0.9);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
 }
 
 button{
     width:100%;
-    padding:12px;
+    padding:13px;
     border-radius:30px;
-    border:2px solid blue;
+    border:2px solid #000080;
     background:transparent;
-    color:blue;
-    font-size:15px;
+    color:#000080;
+    font-size:16px;
     font-weight:bold;
     cursor:pointer;
-    transition:.3s;
-    margin-bottom:10px;
+    transition: all .3s ease;
+    margin-bottom:12px;
 }
 
-button:hover{
+button:hover, button:active{
     background:white;
     color:#0f9d58;
-    transform:scale(1.05);
+    transform:scale(1.03);
 }
 
 .whatsapp{
-    background:#25D300;
+    background:#25D366;
     border:none;
     color:white;
+    box-shadow: 0 4px 10px rgba(37,211,102,0.3);
 }
 
-.whatsapp:hover{
+.whatsapp:hover, .whatsapp:active{
     background:#1ebe5d;
-    color:red;
+    color:white;
 }
 
 #customMessage{
@@ -137,29 +150,33 @@ button:hover{
     font-weight:bold;
     min-height:60px;
     line-height:1.6;
-    color:blue;
+    color:#000080;
+    padding: 10px;
 }
 
 #audioText{
     margin-top:10px;
-    font-size:18px;
+    font-size:16px;
     text-decoration:underline;
     cursor:pointer;
-    color:blue;
+    color:#000080;
+    font-weight: bold;
 }
 
 footer{
     margin-top:25px;
-    font-size:12px;
+    font-size:13px;
     position:relative;
     z-index:2;
-    color:blue;
+    color:#000080;
+    width: 100%;
+    max-width: 420px;
 }
 
 .ad-button{
     display:inline-block;
     margin-top:15px;
-    padding:10px 18px;
+    padding:12px 22px;
     background:white;
     color:#0f9d58;
     border-radius:25px;
@@ -167,12 +184,26 @@ footer{
     font-weight:bold;
     cursor:pointer;
     border:none;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
-.ad-button:hover{
+.ad-button:hover, .ad-button:active{
     background:#ffeb3b;
-    transform: scale(1.03);
+    color: #0f9d58;
+}
+
+/* लैपटॉप और डेस्कटॉप पीसी के लिए स्पेशल स्टाइलिंग ताकि बड़ी स्क्रीन पर भी सुंदर दिखे */
+@media (min-width: 768px) {
+    body {
+        padding: 40px 20px;
+    }
+    .container {
+        max-width: 450px;
+        padding: 30px;
+    }
+    .greeting {
+        font-size: 20px;
+    }
 }
 </style>
 </head>
@@ -182,7 +213,7 @@ footer{
 <div class="container">
 
 <div class="video-box">
-<video autoplay muted loop playsinline>
+<video autoplay muted loop playsinline id="myVideo">
 <source src="video.mp4" type="video/mp4">
 </video>
 </div>
@@ -223,10 +254,10 @@ Made by Mukti Kant
 <br>
 
 <button onclick="openOfferAd()" class="ad-button">
-🎁 ବିଶେଷ ରଜ ଅଫର ଦେଖନ୍ତୁ
+🎁 ବିଶେଷ ରଜ ଅଫର ଦେଖନ୍ତυ
 </button>
 
-<div style="margin:20px auto;text-align:center;">
+<div style="margin:20px auto; text-align:center; max-width:100%; overflow:hidden;">
 <script>
   atOptions = {
     'key' : 'b9e5247e7c16ef1e4572704aaddfe686',
@@ -239,7 +270,7 @@ Made by Mukti Kant
 <script src="https://www.highperformanceformat.com/b9e5247e7c16ef1e4572704aaddfe686/invoke.js"></script>
 </div>
 
-<div style="margin:15px auto;text-align:center;">
+<div style="margin:15px auto; text-align:center; max-width:100%; overflow:hidden;">
 <script>
   atOptions = {
     'key' : '7254a5260e821e7ca8b19fcbbbc1ea40',
@@ -260,74 +291,80 @@ loop>
 </audio>
 
 <script>
-
 const music=document.getElementById("bgMusic");
 const audioText=document.getElementById("audioText");
 
 music.volume=0.5;
 let musicStarted=false;
 
+// सभी डिवाइसेस पर बैकग्राउंड म्यूजिक शुरू करने के लिए फंक्शन
 function startMusic(){
-if(!musicStarted){
-music.play().then(()=>{
-musicStarted=true;
-audioText.innerHTML="🔇 ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ";
-}).catch(()=>{});
-}
+    if(!musicStarted){
+        music.play().then(()=>{
+            musicStarted=true;
+            audioText.innerHTML="🔇 ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ";
+        }).catch((err)=>{
+            console.log("Autoplay blocked or waiting for user interaction");
+        });
+    }
 }
 
-document.body.addEventListener("click",startMusic);
+// स्क्रीन पर कहीं भी पहला क्लिक या टच होते ही म्यूजिक प्ले होगा (मोबाइल/पीसी दोनों के लिए)
+document.body.addEventListener("click", startMusic);
+document.body.addEventListener("touchstart", startMusic);
 
 function toggleAudio(){
-if(music.paused){
-music.play();
-audioText.innerHTML="🔇 ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ";
-}else{
-music.pause();
-audioText.innerHTML="🔊 ସଙ୍ଗୀତ ଚାଲୁ କରନ୍ତୁ";
-}
+    startMusic(); // इंश्योर करेगा कि ऑडियो इनिशियलाइज्ड है
+    if(music.paused){
+        music.play().then(()=>{
+            audioText.innerHTML="🔇 ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ";
+        }).catch(()=>{});
+    }else{
+        music.pause();
+        audioText.innerHTML="🔊 ସଙ୍ଗୀତ ଚାଲୁ କରନ୍ତୁ";
+    }
 }
 
 function generateWish(){
-startMusic();
-const name=document.getElementById("nameInput").value.trim();
-const messageDiv=document.getElementById("customMessage");
+    startMusic();
+    const name=document.getElementById("nameInput").value.trim();
+    const messageDiv=document.getElementById("customMessage");
 
-if(name===""){
-messageDiv.innerHTML="ଦୟାକରି ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ!";
-return;
-}
+    if(name===""){
+        messageDiv.innerHTML="ଦୟาକରି ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ!";
+        return;
+    }
 
-messageDiv.innerHTML=
-`🌾 ${name} ତରଫରୁ ରଜ ସଂକ୍ରାନ୍ତିର ଆପଣଙ୍କୁ ହାର୍ଦ୍ଦିକ ଶୁଭେଚ୍ଛା ଓ ଅଭିନନ୍ଦନ। ମା' ଧରିତ୍ରୀ ଆପଣଙ୍କ ଜୀବନରେ ସୁଖ, ଶାନ୍ତି, ସମୃଦ୍ଧି ଓ ଖୁସି ଭରିଦିଅନ୍ତୁ। 🌾`;
+    messageDiv.innerHTML=
+    `🌾 ${name} ତରଫରୁ ରଜ ସଂକ୍ରାନ୍ତିର ଆପଣଙ୍କୁ ହାର୍ଦ୍ଦିକ ଶୁଭେଚ୍ଛା ଓ ଅଭିନନ୍ଦନ। ମା' ଧରିତ୍ରୀ ଆପଣଙ୍କ ଜୀବନରେ ସୁଖ, ଶାନ୍ତି, ସମୃଦ୍ଧି ଓ ଖୁସି ଭରିଦିଅନ୍ତୁ। 🌾`;
 }
 
 function shareWhatsApp(){
-const name=document.getElementById("nameInput").value.trim();
+    const name=document.getElementById("nameInput").value.trim();
 
-if(name===""){
-alert("ଦୟାକରି ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ!");
-return;
-}
+    if(name===""){
+        alert("ଦୟାକରି ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ!");
+        return;
+    }
 
-const msg=
+    const msg=
 `🌾 ${name} ଙ୍କ ପକ୍ଷରୁ ଆପଣଙ୍କୁ ରଜ ସଂକ୍ରାନ୍ତିର ହାର୍ଦ୍ଦିକ ଶୁଭେଚ୍ଛା। 🌾
 
 ମା' ଧରିତ୍ରୀ ଆପଣଙ୍କ ଜୀବନକୁ ସୁଖ, ଶାନ୍ତି ଓ ସମୃଦ୍ଧିରେ ପରିପୂର୍ଣ୍ଣ କରନ୍ତୁ।
 
 ${window.location.href}`;
 
-window.open(
-"https://wa.me/?text="+encodeURIComponent(msg),
-"_blank"
-);
+    window.open(
+        "https://wa.me/?text="+encodeURIComponent(msg),
+        "_blank"
+    );
 }
 
-// Function to open the direct ad network link on button click
 function openOfferAd() {
     window.open("https://www.effectivecpmnetwork.com/tmkmv7cxkp?key=e60d9c59ba61944da8c7156d27de624d", "_blank");
 }
 
+// फॉलिंग ड्रॉप्स इफेक्ट जो रिस्पॉन्सिव विड्थ को ट्रैक करता है
 const colors=[
 "#0f9d58",
 "#66bb6a",
@@ -338,23 +375,24 @@ const colors=[
 ];
 
 function createDrop(){
-const drop=document.createElement("div");
-drop.classList.add("drop");
-drop.style.left=Math.random()*window.innerWidth+"px";
-drop.style.background=colors[Math.floor(Math.random()*colors.length)];
-drop.style.animationDuration=(2+Math.random()*3)+"s";
-const size=(8+Math.random()*10)+"px";
-drop.style.width=size;
-drop.style.height=size;
-document.body.appendChild(drop);
+    const drop=document.createElement("div");
+    drop.classList.add("drop");
+    // विंडो रिसाइज होने पर भी ड्रॉप्स सही जगह पर गिरेंगे
+    drop.style.left=Math.random()*window.innerWidth+"px";
+    drop.style.background=colors[Math.floor(Math.random()*colors.length)];
+    drop.style.animationDuration=(2+Math.random()*3)+"s";
+    const size=(8+Math.random()*10)+"px";
+    drop.style.width=size;
+    drop.style.height=size;
+    document.body.appendChild(drop);
 
-setTimeout(()=>{
-drop.remove();
-},5000);
+    setTimeout(()=>{
+        drop.remove();
+    },5000);
 }
 
-setInterval(createDrop,200);
-
+// डिवाइस लैग से बचने के लिए इंटरवल सेटिंग्स को बैलेंस रखा गया है
+setInterval(createDrop,250);
 </script>
 
 </body>
